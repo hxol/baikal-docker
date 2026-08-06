@@ -3,7 +3,7 @@ FROM alpine AS builder
 
 # 1. 修改版本号
 # 可在 https://github.com/sabre-io/Baikal/releases 查看最新版本
-ENV VERSION=0.12.0
+ENV VERSION=0.12.1
 
 ADD https://github.com/sabre-io/Baikal/releases/download/$VERSION/baikal-$VERSION.zip .
 RUN apk add unzip && unzip -q baikal-$VERSION.zip
