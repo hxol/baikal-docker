@@ -3,7 +3,7 @@ FROM alpine AS builder
 
 # 1. 修改版本号
 # 可在 https://github.com/sabre-io/Baikal/releases 查看最新版本
-ENV VERSION=0.12.1
+ENV VERSION=0.13.0
 
 ADD https://github.com/sabre-io/Baikal/releases/download/$VERSION/baikal-$VERSION.zip .
 RUN apk add unzip && unzip -q baikal-$VERSION.zip
@@ -11,7 +11,7 @@ RUN apk add unzip && unzip -q baikal-$VERSION.zip
 # Final Docker image
 # 2. 升级 PHP 版本
 # 可在 https://hub.docker.com/_/php/tags?name=apache 查看最新版本
-FROM php:8.5.9-apache
+FROM php:8.5.12-apache
 
 # Install Baikal and required dependencies
 COPY --from=builder --chown=www-data:www-data baikal /var/www/baikal
