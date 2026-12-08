@@ -7,7 +7,7 @@ on:
       - master
     tags:
       - "v*"
-  workflow_dispatch: # 允许你在网页端手动点击运行
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -17,11 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write # 允许 Actions 使用内置 GITHUB_TOKEN 推送到 GHCR
+      packages: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set lowercase image path
         run: |

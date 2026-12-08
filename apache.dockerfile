@@ -1,17 +1,17 @@
 # Multi-stage build
 FROM alpine AS builder
 
-# 1. 修改版本号
+# 1. 更新 Baikal 版本
 # 可在 https://github.com/sabre-io/Baikal/releases 查看最新版本
-ENV VERSION=0.13.0
+ENV VERSION=0.13.1
 
 ADD https://github.com/sabre-io/Baikal/releases/download/$VERSION/baikal-$VERSION.zip .
 RUN apk add unzip && unzip -q baikal-$VERSION.zip
 
 # Final Docker image
-# 2. 升级 PHP 版本
-# 可在 https://hub.docker.com/_/php/tags?name=apache 查看最新版本
-FROM php:8.5.12-apache
+# 2. 更新 PHP 版本
+# 可在 https://hub.docker.com/_/php/tags?name=apache 中根据 php:apache 的 Digest 确认最新版本，根据 https://github.com/sabre-io/Baikal/blob/master/composer.json 确认 Baikal 依赖的最低 php 版本。
+FROM php:8-apache
 
 # Install Baikal and required dependencies
 COPY --from=builder --chown=www-data:www-data baikal /var/www/baikal
@@ -34,7 +34,6 @@ VOLUME /var/www/baikal/config
 VOLUME /var/www/baikal/Specific
 
 COPY files/docker-entrypoint.sh /docker-entrypoint.sh
-# 注意：这里假设 files/docker-entrypoint.d 下确实存在对应文件，如果原作者删减了某些文件，构建可能会报错，请检查你下载的文件
 COPY files/docker-entrypoint.d/ /docker-entrypoint.d/
 
 # 添加权限
